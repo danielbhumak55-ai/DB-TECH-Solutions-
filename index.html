@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DB Tech - Engineering Project Development Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .gradient-bg-light {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .animated-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(102, 126, 234, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(102, 126, 234, 0.8);
+            }
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .branch-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+        }
+
+        .branch-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .branch-card:hover::before {
+            left: 100%;
+        }
+
+        .nav-link {
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-icon.eee {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .feature-icon.ec {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+        }
+
+        .feature-icon.ai {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+        }
+
+        .feature-icon.cs {
+            background: linear-gradient(135deg, #fa709a, #fee140);
+        }
+
+        .stats-counter {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .stars {
+            color: #fbbf24;
+            margin-bottom: 15px;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.3s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #1f2937;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #6b7280;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        .footer-link {
+            color: #d1d5db;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: #667eea;
+        }
+
+        .scroll-animation {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .scroll-animation.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .badge-eee {
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+        }
+
+        .badge-ec {
+            background: rgba(245, 87, 108, 0.1);
+            color: #f5576c;
+        }
+
+        .badge-ai {
+            background: rgba(79, 172, 254, 0.1);
+            color: #4facfe;
+        }
+
+        .badge-cs {
+            background: rgba(250, 112, 154, 0.1);
+            color: #fa709a;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-in {
+            animation: slideInUp 0.8s ease forwards;
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="fixed w-full top-0 z-50 bg-white/90 backdrop-blur-md shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 gradient-bg rounded-lg flex items-center justify-center text-white font-bold text-lg">
+                        DB
+                    </div>
+                    <span class="text-2xl font-bold gradient-text hidden sm:inline">DB Tech</span>
+                </div>
+
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="nav-link text-gray-700 font-medium">Home</a>
+                    <a href="#about" class="nav-link text-gray-700 font-medium">About</a>
+                    <a href="#branches" class="nav-link text-gray-700 font-medium">Branches</a>
+                    <a href="#projects" class="nav-link text-gray-700 font-medium">Projects</a>
+                    <a href="#contact" class="nav-link text-gray-700 font-medium">Contact</a>
+                </div>
+
+                <button class="cta-button hidden md:block">Get Started</button>
+
+                <button id="menu-toggle" class="md:hidden text-gray-700 text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden pb-4 space-y-2">
+                <a href="#home" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded">Home</a>
+                <a href="#about" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded">About</a>
+                <a href="#branches" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded">Branches</a>
+                <a href="#projects" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded">Projects</a>
+                <a href="#contact" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded">Contact</a>
+                <button class="cta-button w-full mt-4">Get Started</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-32 pb-20 px-4 gradient-bg min-h-screen flex items-center justify-center">
+        <div class="max-w-7xl mx-auto w-full">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="scroll-animation">
+                    <div class="badge badge-eee mb-6">
+                        <i class="fas fa-rocket mr-2"></i>Engineering Excellence
+                    </div>
+                    <h1 class="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
+                        Build Your <span class="text-yellow-300">Engineering Dreams</span>
+                    </h1>
+                    <p class="text-xl text-gray-100 mb-8 leading-relaxed">
+                        Transform your engineering ideas into reality with DB Tech. Professional guidance for EEE, EC, AI, and CS branch projects.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="cta-button">
+                            <i class="fas fa-play mr-2"></i>Explore Projects
+                        </button>
+                        <button class="px-8 py-3 bg-white/20 text-white border-2 border-white rounded-10 font-semibold hover:bg-white/30 transition">
+                            <i class="fas fa-video mr-2"></i>Watch Demo
+                        </button>
+                    </div>
+                    <div class="mt-12 grid grid-cols-3 gap-8">
+                        <div class="text-white">
+                            <div class="stats-counter text-3xl">500+</div>
+                            <p class="text-gray-200">Projects Completed</p>
+                        </div>
+                        <div class="text-white">
+                            <div class="stats-counter text-3xl">1000+</div>
+                            <p class="text-gray-200">Happy Students</p>
+                        </div>
+                        <div class="text-white">
+                            <div class="stats-counter text-3xl">4</div>
+                            <p class="text-gray-200">Engineering Branches</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hidden md:flex justify-center items-center scroll-animation">
+                    <div class="relative w-full h-96">
+                        <div class="absolute inset-0 bg-gradient-to-br from-pink-400 to-purple-600 rounded-3xl opacity-75 blur-2xl animated-float"></div>
+                        <div class="absolute inset-4 bg-white/10 rounded-3xl backdrop-blur-md flex items-center justify-center pulse-glow">
+                            <div class="text-center">
+                                <i class="fas fa-microchip text-6xl text-white mb-4"></i>
+                                <p class="text-white text-lg font-semibold">Advanced Engineering Solutions</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4 bg-gray-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 scroll-animation">
+                <h2 class="section-title">About DB Tech</h2>
+                <p class="section-subtitle">Your Gateway to Engineering Excellence</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="scroll-animation">
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0">
+                                <div class="flex items-center justify-center h-12 w-12 rounded-lg gradient-bg text-white">
+                                    <i class="fas fa-lightbulb"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900">Innovation First</h3>
+                                <p class="text-gray-600 mt-2">We believe in pushing boundaries and creating cutting-edge solutions for modern engineering challenges.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0">
+                                <div class="flex items-center justify-center h-12 w-12 rounded-lg gradient-bg text-white">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900">Expert Mentorship</h3>
+                                <p class="text-gray-600 mt-2">Learn from experienced engineers and industry professionals who guide you at every step.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0">
+                                <div class="flex items-center justify-center h-12 w-12 rounded-lg gradient-bg text-white">
+                                    <i class="fas fa-graduation-cap"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900">Comprehensive Training</h3>
+                                <p class="text-gray-600 mt-2">Get hands-on training in latest technologies and industry-standard practices.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scroll-animation">
+                    <div class="bg-gradient-to-br from-purple-500 to-pink-500 rounded-3xl p-8 text-white">
+                        <h3 class="text-3xl font-bold mb-6">Why Choose DB Tech?</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle flex-shrink-0 mt-1"></i>
+                                <span>Personalized project guidance for each branch</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle flex-shrink-0 mt-1"></i>
+                                <span>Real-world industry experience and insights</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle flex-shrink-0 mt-1"></i>
+                                <span>Complete project documentation and support</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle flex-shrink-0 mt-1"></i>
+                                <span>Lifetime access to project resources</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle flex-shrink-0 mt-1"></i>
+                                <span>Career guidance and placement support</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Branches Section -->
+    <section id="branches" class="py-20 px-4 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 scroll-animation">
+                <h2 class="section-title">Our Engineering Branches</h2>
+                <p class="section-subtitle">Specialized Solutions for Every Engineering Domain</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- EEE Branch -->
+                <div class="branch-card card-hover bg-white rounded-2xl overflow-hidden shadow-lg scroll-animation animate-in delay-1">
+                    <div class="bg-gradient-to-br from-purple-600 to-purple-800 p-8 text-white h-32 flex items-center justify-center">
+                        <i class="fas fa-bolt text-6xl"></i>
+                    </div>
+                    <div class="p-8">
+                        <div class="badge badge-eee">EEE</div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Electrical & Electronics</h3>
+                        <p class="text-gray-600 mb-6">Power systems, circuits, embedded systems, and industrial automation projects with professional guidance.</p>
+                        <button class="text-purple-600 font-semibold hover:text-purple-800 transition flex items-center gap-2">
+                            Learn More <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- EC Branch -->
+                <div class="branch-card card-hover bg-white rounded-2xl overflow-hidden shadow-lg scroll-animation animate-in delay-2">
+                    <div class="bg-gradient-to-br from-pink-600 to-red-600 p-8 text-white h-32 flex items-center justify-center">
+                        <i class="fas fa-signal text-6xl"></i>
+                    </div>
+                    <div class="p-8">
+                        <div class="badge badge-ec">EC</div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Electronics & Communication</h3>
+                        <p class="text-gray-600 mb-6">Signal processing, wireless systems, RF circuits, and communication networks expertise.</p>
+                        <button class="text-red-600 font-semibold hover:text-red-800 transition flex items-center gap-2">
+                            Learn More <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- AI Branch -->
+                <div class="branch-card card-hover bg-white rounded-2xl overflow-hidden shadow-lg scroll-animation animate-in delay-3">
+                    <div class="bg-gradient-to-br from-blue-600 to-cyan-600 p-8 text-white h-32 flex items-center justify-center">
+                        <i class="fas fa-brain text-6xl"></i>
+                    </div>
+                    <div class="p-8">
+                        <div class="badge badge-ai">AI</div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Artificial Intelligence</h3>
+                        <p class="text-gray-600 mb-6">Machine learning, deep learning, neural networks, and AI applications for real-world problems.</p>
+                        <button class="text-blue-600 font-semibold hover:text-blue-800 transition flex items-center gap-2">
+                            Learn More <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CS Branch -->
+                <div class="branch-card card-hover bg-white rounded-2xl overflow-hidden shadow-lg scroll-animation animate-in delay-4">
+                    <div class="bg-gradient-to-br from-orange-600 to-yellow-600 p-8 text-white h-32 flex items-center justify-center">
+                        <i class="fas fa-laptop-code text-6xl"></i>
+                    </div>
+                    <div class="p-8">
+                        <div class="badge badge-cs">CS</div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Computer Science</h3>
+                        <p class="text-gray-600 mb-6">Web development, databases, software engineering, and cloud computing solutions.</p>
+                        <button class="text-orange-600 font-semibold hover:text-orange-800 transition flex items-center gap-2">
+                            Learn More <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section id="projects" class="py-20 px-4 bg-gray-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 scroll-animation">
+                <h2 class="section-title">Featured Projects</h2>
+                <p class="section-subtitle">Showcase of Successful Engineering Solutions</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover scroll-animation animate-in delay-1">
+                    <div class="h-48 bg-gradient-to-br from-purple-500 to-purple-700 flex items-center justify-center">
+                        <i class="fas fa-robot text-6xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <span class="badge badge-eee">EEE</span>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">IoT Based Home Automation</h3>
+                        <p class="text-gray-600 text-sm mb-4">Smart home control system using Arduino and IoT sensors for automated lighting and temperature control.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs bg-purple-100 text-purple-700 px-3 py-1 rounded-full">Arduino</span>
+                            <span class="text-xs bg-purple-100 text-purple-700 px-3 py-1 rounded-full">IoT</span>
+                        </div>
+                        <button class="text-purple-600 font-semibold hover:text-purple-800 transition">View Details →</button>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover scroll-animation animate-in delay-2">
+                    <div class="h-48 bg-gradient-to-br from-pink-500 to-red-600 flex items-center justify-center">
+                        <i class="fas fa-satellite text-6xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <span class="badge badge-ec">EC</span>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">RF Communication System</h3>
+                        <p class="text-gray-600 text-sm mb-4">Long-range wireless communication using RF modules with error detection and correction algorithms.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs bg-red-100 text-red-700 px-3 py-1 rounded-full">RF</span>
+                            <span class="text-xs bg-red-100 text-red-700 px-3 py-1 rounded-full">Communication</span>
+                        </div>
+                        <button class="text-red-600 font-semibold hover:text-red-800 transition">View Details →</button>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover scroll-animation animate-in delay-3">
+                    <div class="h-48 bg-gradient-to-br from-blue-500 to-cyan-600 flex items-center justify-center">
+                        <i class="fas fa-chart-bar text-6xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <span class="badge badge-ai">AI</span>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Stock Price Prediction</h3>
+                        <p class="text-gray-600 text-sm mb-4">Deep learning model for predicting stock market trends using LSTM neural networks and historical data.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs bg-blue-100 text-blue-700 px-3 py-1 rounded-full">Python</span>
+                            <span class="text-xs bg-blue-100 text-blue-700 px-3 py-1 rounded-full">LSTM</span>
+                        </div>
+                        <button class="text-blue-600 font-semibold hover:text-blue-800 transition">View Details →</button>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover scroll-animation animate-in delay-1">
+                    <div class="h-48 bg-gradient-to-br from-orange-500 to-yellow-600 flex items-center justify-center">
+                        <i class="fas fa-globe text-6xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <span class="badge badge-cs">CS</span>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">E-Commerce Platform</h3>
+                        <p class="text-gray-600 text-sm mb-4">Full-stack web application with user authentication, payment gateway, and database management system.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs bg-orange-100 text-orange-700 px-3 py-1 rounded-full">React</span>
+                            <span class="text-xs bg-orange-100 text-orange-700 px-3 py-1 rounded-full">Node.js</span>
+                        </div>
+                        <button class="text-orange-600 font-semibold hover:text-orange-800 transition">View Details →</button>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover scroll-animation animate-in delay-2">
+                    <div class="h-48 bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center">
+                        <i class="fas fa-camera text-6xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <span class="badge badge-ai">AI</span>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Face Recognition System</h3>
+                        <p class="text-gray-600 text-sm mb-4">AI-powered facial recognition with real-time detection and attendance tracking system.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs bg-purple-100 text-purple-700 px-3 py-1 rounded-full">OpenCV</span>
+                            <span class="text-xs bg-purple-100 text-purple-700 px-3 py-1 rounded-full">CNN</span>
+                        </div>
+                        <button class="text-purple-600 font-semibold hover:text-purple-800 transition">View Details →</button>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover scroll-animation animate-in delay-3">
+                    <div class="h-48 bg-gradient-to-br from-cyan-500 to-blue-700 flex items-center justify-center">
+                        <i class="fas fa-leaf text-6xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <span class="badge badge-eee">EEE</span>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Solar Panel Optimizer</h3>
+                        <p class="text-gray-600 text-sm mb-4">IoT-based system for maximum solar energy harvesting with real-time monitoring and optimization.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs bg-cyan-100 text-cyan-700 px-3 py-1 rounded-full">IoT</span>
+                            <span class="text-xs bg-cyan-100 text-cyan-700 px-3 py-1 rounded-full">Solar</span>
+                        </div>
+                        <button class="text-cyan-600 font-semibold hover:text-cyan-800 transition">View Details →</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12 scroll-animation">
+                <button class="cta-button px-8 py-4 text-lg">
+                    <i class="fas fa-external-link-alt mr-2"></i>View All Projects
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 px-4 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 scroll-animation">
+                <h2 class="section-title">Why Students Love DB Tech</h2>
+                <p class="section-subtitle">Comprehensive Features for Your Success</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center scroll-animation animate-in delay-1">
+                    <div class="feature-icon eee mx-auto mb-4">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Detailed Documentation</h3>
+                    <p class="text-gray-600">Complete project documentation with step-by-step instructions and code explanations.</p>
+                </div>
+
+                <div class="text-center scroll-animation animate-in delay-2">
+                    <div class="feature-icon ec mx-auto mb-4">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Video Tutorials</h3>
+                    <p class="text-gray-600">High-quality video tutorials covering every aspect of project implementation.</p>
+                </div>
+
+                <div class="text-center scroll-animation animate-in delay-3">
+                    <div class="feature-icon ai mx-auto mb-4">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Expert Support</h3>
+                    <p class="text-gray-600">24/7 support from experienced engineers ready to help you succeed.</p>
+                </div>
+
+                <div class="text-center scroll-animation animate-in delay-4">
+                    <div class="feature-icon cs mx-auto mb-4">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Source Code</h3>
+                    <p class="text-gray-600">Complete, well-commented source code with best practices implementation.</p>
+                </div>
+
+                <div class="text-center scroll-animation animate-in delay-1">
+                    <div class="feature-icon eee mx-auto mb-4">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Practical Training</h3>
+                    <p class="text-gray-600">Hands-on training sessions with real components and practical implementations.</p>
+                </div>
+
+                <div class="text-center scroll-animation animate-in delay-2">
+                    <div class="feature-icon ec mx-auto mb-4">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Certification</h3>
+                    <p class="text-gray-600">Industry-recognized certificates upon successful project completion.</p>
+                </div>
+
+                <div class="text-center scroll-animation animate-in delay-3">
+                    <div class="feature-icon ai mx-auto mb-4">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Community Access</h3>
+                    <p class="text-gray-600">Join our vibrant community of engineering enthusiasts and professionals.</p>
+                </div>
+
+                <div class="text-center scroll-animation animate-in delay-4">
+                    <div class="feature-icon cs mx-auto mb-4">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Career Support</h3>
+                    <p class="text-gray-600">Resume building and placement assistance for career advancement.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 px-4 gradient-bg">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 scroll-animation">
+                <h2 class="section-title text-white">Success Stories</h2>
+                <p class="section-subtitle text-gray-100">Hear from Our Successful Students</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="testimonial-card scroll-animation animate-in delay-1">
+                    <div class="stars mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-700 mb-6 italic">"DB Tech helped me complete my EEE project perfectly. The guidance and resources provided were exceptional. I scored excellent marks!"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-400 to-purple-600"></div>
+                        <div>
+                            <p class="font-bold text-gray-900">Arjun Kumar</p>
+                            <p class="text-sm text-gray-600">EEE Student</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card scroll-animation animate-in delay-2">
+                    <div class="stars mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-700 mb-6 italic">"The AI branch projects are incredibly well-structured. I learned so much and got amazing results. Highly recommended!"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-400 to-cyan-600"></div>
+                        <div>
+                            <p class="font-bold text-gray-900">Priya Sharma</p>
+                            <p class="text-sm text-gray-600">AI Student</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card scroll-animation animate-in delay-3">
+                    <div class="stars mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-700 mb-6 italic">"The CS project platform is fantastic! From documentation to code quality, everything is top-notch. Best decision ever!"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-orange-400 to-yellow-600"></div>
+                        <div>
+                            <p class="font-bold text-gray-900">Rahul Patel</p>
+                            <p class="text-sm text-gray-600">CS Student</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 px-4 bg-gradient-to-r from-purple-900 to-purple-700">
+        <div class="max-w-4xl mx-auto text-center scroll-animation">
+            <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Ready to Transform Your Engineering Journey?</h2>
+            <p class="text-xl text-gray-100 mb-8">Join thousands of successful students who have achieved their goals with DB Tech.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="cta-button px-8 py-4 text-lg hover:scale-105">
+                    <i class="fas fa-rocket mr-2"></i>Get Started Now
+                </button>
+                <button class="px-8 py-4 text-lg bg-white/20 text-white border-2 border-white rounded-10 font-semibold hover:bg-white/30 transition">
+                    <i class="fas fa-phone mr-2"></i>Schedule a Demo
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4 bg-gray-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 scroll-animation">
+                <h2 class="section-title">Get In Touch</h2>
+                <p class="section-subtitle">Have Questions? We're Here to Help!</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="scroll-animation">
+                    <form class="space-y-6">
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Full Name</label>
+                            <input type="text" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-purple-500 transition" placeholder="Your Name">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Email Address</label>
+                            <input type="email" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-purple-500 transition" placeholder="your@email.com">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Select Branch</label>
+                            <select class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-purple-500 transition">
+                                <option>Choose Your Branch</option>
+                                <option>EEE</option>
+                                <option>EC</option>
+                                <option>AI</option>
+                                <option>CS</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Message</label>
+                            <textarea class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-purple-500 transition" rows="5" placeholder="Your message..."></textarea>
+                        </div>
+                        <button type="submit" class="cta-button w-full py-4 text-lg">
+                            <i class="fas fa-paper-plane mr-2"></i>Send Message
+                        </button>
+                    </form>
+                </div>
+
+                <div class="scroll-animation">
+                    <div class="space-y-8">
+                        <div class="flex gap-6 items-start">
+                            <div class="w-16 h-16 gradient-bg rounded-lg flex items-center justify-center text-white flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">Location</h3>
+                                <p class="text-gray-600">123 Engineering Street<br>Tech City, TC 12345<br>India</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-6 items-start">
+                            <div class="w-16 h-16 gradient-bg rounded-lg flex items-center justify-center text-white flex-shrink-0">
+                                <i class="fas fa-phone-alt text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">Phone</h3>
+                                <p class="text-gray-600">+91 98765 43210<br>+91 98765 43211<br>Mon-Fri: 9AM-6PM IST</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-6 items-start">
+                            <div class="w-16 h-16 gradient-bg rounded-lg flex items-center justify-center text-white flex-shrink-0">
+                                <i class="fas fa-envelope text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">Email</h3>
+                                <p class="text-gray-600">info@dbtech.com<br>support@dbtech.com<br>careers@dbtech.com</p>
+                            </div>
+                        </div>
+
+                        <div class="pt-8 border-t border-gray-200">
+                            <h3 class="text-lg font-bold text-gray-900 mb-4">Follow Us</h3>
+                            <div class="flex gap-4">
+                                <a href="#" class="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-700 rounded-lg flex items-center justify-center text-white hover:scale-110 transition">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-600 rounded-lg flex items-center justify-center text-white hover:scale-110 transition">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 bg-gradient-to-br from-pink-500 to-red-600 rounded-lg flex items-center justify-center text-white hover:scale-110 transition">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-800 rounded-lg flex items-center justify-center text-white hover:scale-110 transition">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-10 h-10 gradient-bg rounded-lg flex items-center justify-center text-white font-bold">
+                            DB
+                        </div>
+                        <span class="text-xl font-bold text-white">DB Tech</span>
+                    </div>
+                    <p class="text-gray-400">Leading platform for engineering project development and professional guidance.</p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4">Company</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="footer-link hover:text-purple-400">About Us</a></li>
+                        <li><a href="#" class="footer-link hover:text-purple-400">Careers</a></li>
+                        <li><a href="#" class="footer-link hover:text-purple-400">Blog</a></li>
+                        <li><a href="#" class="footer-link hover:text-purple-400">Press</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4">Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="footer-link hover:text-purple-400">Projects</a></li>
+                        <li><a href="#" class="footer-link hover:text-purple-400">Mentorship</a></li>
+                        <li><a href="#" class="footer-link hover:text-purple-400">Courses</a></li>
+                        <li><a href="#" class="footer-link hover:text-purple-400">Support</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4">Resources</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="footer-link hover:text-purple-400">Documentation</a></li>
+                        <li><a href="#" class="footer-link hover:text-purple-400">FAQ</a></li>
+                        <li><a href="#" class="footer-link hover:text-purple-400">Privacy Policy</a></li>
+                        <li><a href="#" class="footer-link hover:text-purple-400">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                    <p class="text-gray-400 text-sm">&copy; 2024 DB Tech. All rights reserved.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="text-gray-400 hover:text-purple-400 transition">Privacy</a>
+                        <a href="#" class="text-gray-400 hover:text-purple-400 transition">Terms</a>
+                        <a href="#" class="text-gray-400 hover:text-purple-400 transition">Cookies</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close menu when a link is clicked
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Scroll Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-animation').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Counter Animation
+        const animateCounter = (element, target) => {
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(current) + '+';
+            }, 40);
+        };
+
+        // Trigger counter animation when section is in view
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counters = entry.target.querySelectorAll('.stats-counter');
+                    counters.forEach(counter => {
+                        const target = parseInt(counter.textContent);
+                        if (target) {
+                            animateCounter(counter, target);
+                        }
+                    });
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-animation').forEach(el => {
+            counterObserver.observe(el);
+        });
+
+        // Button interactions
+        document.querySelectorAll('.cta-button').forEach(button => {
+            button.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-3px)';
+            });
+            button.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Form validation
+        const form = document.querySelector('form');
+        if (form) {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                // Simple validation
+                const name = form.querySelector('input[type="text"]').value;
+                const email = form.querySelector('input[type="email"]').value;
+                
+                if (name.trim() && email.trim()) {
+                    alert('Thank you for contacting us! We will get back to you soon.');
+                    form.reset();
+                } else {
+                    alert('Please fill in all fields.');
+                }
+            });
+        }
+
+        // Add active class to nav links on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            sections.forEach(section => {
+                const top = section.offsetTop - 100;
+                const bottom = top + section.offsetHeight;
+                const scroll = window.scrollY;
+
+                if (scroll >= top && scroll <= bottom) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('text-purple-600', 'font-bold');
+                        const href = link.getAttribute('href');
+                        if (href === '#' + section.id) {
+                            link.classList.add('text-purple-600', 'font-bold');
+                        }
+                    });
+                }
+            });
+        });
+
+        // Add parallax effect to hero section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.gradient-bg');
+            if (hero) {
+                hero.style.backgroundPosition = `0% ${scrolled * 0.5}px`;
+            }
+        });
+    </script>
+</body>
+</html>
